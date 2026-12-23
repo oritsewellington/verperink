@@ -166,7 +166,7 @@ export default function AdminLayout() {
           </div>
         )}
 
-        <main className="min-w-0 px-4 py-6 sm:px-8 sm:py-10">
+        <main className="min-w-0 overflow-x-hidden px-4 py-6 sm:px-8 sm:py-10">
           <Outlet />
         </main>
       </div>
