@@ -1,7 +1,7 @@
-import { io } from 'socket.io-client';
-import { API_ORIGIN } from './api.js';
+import { io } from "socket.io-client";
+import { API_ORIGIN, getAdminToken } from "./api.js";
 
-const VISITOR_KEY = 'vi_visitor_id';
+const VISITOR_KEY = "vi_visitor_id";
 
 /** A random id that stays in this browser, so the visitor's chat history comes back on return visits. */
 export function getVisitorId() {
@@ -17,8 +17,18 @@ export function getVisitorId() {
   }
 }
 
-const base = { path: '/socket.io', withCredentials: true, transports: ['websocket', 'polling'], reconnectionDelayMax: 8000 };
+const base = {
+  path: "/socket.io",
+  withCredentials: true,
+  transports: ["websocket", "polling"],
+  reconnectionDelayMax: 8000,
+};
 
-export const createVisitorSocket = () => io(API_ORIGIN || undefined, { ...base, auth: { visitorId: getVisitorId() } });
+export const createVisitorSocket = () =>
+  io(API_ORIGIN || undefined, { ...base, auth: { visitorId: getVisitorId() } });
 
-export const createAdminSocket = () => io(API_ORIGIN || undefined, { ...base, auth: { role: 'admin' } });
+export const createAdminSocket = () =>
+  io(API_ORIGIN || undefined, {
+    ...base,
+    auth: { role: "admin", token: getAdminToken() },
+  });
