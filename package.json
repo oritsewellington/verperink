@@ -1,0 +1,12 @@
+{
+  "name": "vesper-ink",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "npx concurrently -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "seed:demo": "npm run seed --prefix server -- --samples",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client"
+  }
+}
