@@ -1,24 +1,33 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { Menu, MessageCircle, X } from 'lucide-react';
-import { brand } from '../../lib/brand.js';
-import { openChat } from '../../lib/chatBus.js';
-import { cn } from '../../lib/utils.js';
-import Button from '../ui/Button.jsx';
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, MessageCircle, X } from "lucide-react";
+import { brand } from "../../lib/brand.js";
+import { openChat } from "../../lib/chatBus.js";
+import { cn } from "../../lib/utils.js";
+import Button from "../ui/Button.jsx";
 
 export const NAV_LINKS = [
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/services', label: 'Services' },
-  { to: '/about', label: 'About' },
-  { to: '/aftercare', label: 'Aftercare' },
-  { to: '/contact', label: 'Contact' },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/aftercare", label: "Aftercare" },
+  { to: "/contact", label: "Contact" },
 ];
 
 export function Logo({ className }) {
   return (
-    <span className={cn('font-display text-2xl tracking-wide text-bone', className)}>
-      {brand.firstWord} <span className="font-script text-3xl text-crimson">{brand.script}</span>
+    <span
+      className={cn(
+        "inline-flex items-baseline gap-1.5 whitespace-nowrap font-display text-[1.65rem] leading-none tracking-wide text-bone",
+        className,
+      )}
+    >
+      <span>{brand.logo.first}</span>
+      <span className="font-script text-[2rem] leading-none text-gold">
+        {brand.logo.mark}
+      </span>
+      <span className="italic text-crimson">{brand.logo.last}</span>
     </span>
   );
 }
@@ -31,16 +40,16 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = "";
     };
   }, [open]);
 
@@ -48,12 +57,21 @@ export default function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-          scrolled || open ? 'border-b border-smoke/70 bg-ink/85 backdrop-blur-xl' : 'border-b border-transparent bg-transparent',
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          scrolled || open
+            ? "border-b border-smoke/70 bg-ink/85 backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent",
         )}
       >
-        <nav className="container-x flex h-[72px] items-center justify-between" aria-label="Main">
-          <Link to="/" aria-label={`${brand.name} home`} className="relative z-[60]">
+        <nav
+          className="container-x flex h-[72px] items-center justify-between"
+          aria-label="Main"
+        >
+          <Link
+            to="/"
+            aria-label={`${brand.name} home`}
+            className="relative z-[60]"
+          >
             <Logo />
           </Link>
 
@@ -63,7 +81,10 @@ export default function Navbar() {
                 <NavLink
                   to={l.to}
                   className={({ isActive }) =>
-                    cn('text-sm tracking-wide transition-colors hover:text-gold', isActive ? 'text-gold' : 'text-bone/80')
+                    cn(
+                      "text-sm tracking-wide transition-colors hover:text-gold",
+                      isActive ? "text-gold" : "text-bone/80",
+                    )
                   }
                 >
                   {l.label}
@@ -85,7 +106,7 @@ export default function Navbar() {
             </Button>
             <button
               onClick={() => setOpen((v) => !v)}
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               className="flex size-11 items-center justify-center rounded-full text-bone hover:bg-smoke md:hidden"
             >
@@ -106,13 +127,21 @@ export default function Navbar() {
           >
             <div className="container-x flex h-full flex-col pb-10 pt-8">
               <ul className="space-y-1">
-                {[{ to: '/', label: 'Home' }, ...NAV_LINKS].map((l, i) => (
-                  <motion.li key={l.to} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 + i * 0.05 }}>
+                {[{ to: "/", label: "Home" }, ...NAV_LINKS].map((l, i) => (
+                  <motion.li
+                    key={l.to}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + i * 0.05 }}
+                  >
                     <NavLink
                       to={l.to}
-                      end={l.to === '/'}
+                      end={l.to === "/"}
                       className={({ isActive }) =>
-                        cn('block border-b border-smoke/60 py-4 font-display text-4xl', isActive ? 'text-gold' : 'text-bone')
+                        cn(
+                          "block border-b border-smoke/60 py-4 font-display text-4xl",
+                          isActive ? "text-gold" : "text-bone",
+                        )
                       }
                     >
                       {l.label}
