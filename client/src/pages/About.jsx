@@ -15,7 +15,7 @@ function ArtistPhoto() {
       {!failed && (
         <img
           src="/artist.jpg"
-          alt={`Jason Snowman, tattoo artist at ${brand.name}`}
+          alt={`Ink & Oath, tattoo artist at ${brand.name}`}
           className="size-full object-cover"
           onError={() => setFailed(true)}
         />
@@ -37,9 +37,9 @@ export default function About() {
       <Seo
         title="About"
         path="/about"
-        description={`Meet Jason Snowman, the artist behind ${brand.name}: a custom tattoo studio built on hand-drawn design and a calm, clean space.`}
+        description={`The artist behind ${brand.name}: a custom tattoo studio built on hand-drawn design and a calm, clean space.`}
       />
-      <PageHero eyebrow="About Jason Snowman" title={about.headline} />
+      <PageHero eyebrow="About Me" title={about.headline} />
 
       <Section>
         <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1fr] lg:gap-20">

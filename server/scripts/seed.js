@@ -17,15 +17,6 @@ const withSamples = process.argv.includes("--samples");
 // in Admin > Services, and set a different deposit per booking when sending the quote.
 const services = [
   {
-    title: "Free Consultation",
-    description:
-      "A relaxed 30-minute chat about your idea, placement and sizing. In person or by video call, wherever you are in the world.",
-    durationMinutes: 30,
-    startingPrice: 0,
-    deposit: 0,
-    order: 1,
-  },
-  {
     title: "Small & Simple Tattoo",
     description:
       "Small designs, lettering and fine-line pieces up to about 8 cm. Perfect for a first tattoo.",
